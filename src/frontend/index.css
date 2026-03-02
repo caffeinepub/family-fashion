@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Playfair Display ─────────────────────────────────────── */
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/fonts/playfair-display.woff2") format("woff2");
+}
+
+/* ── Figtree (body) ──────────────────────────────────────── */
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/assets/fonts/figtree.woff2") format("woff2");
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* ── Brand tokens ─────────────────────── */
+    /* deep maroon   #8B1A4A → oklch(0.37 0.155 0) */
+    /* purple        #6B2D8B → oklch(0.39 0.175 305) */
+    /* gold          #FFD700 → oklch(0.89 0.185 98) */
+    /* rose-blush    #FFF0F5 */
+    /* dark maroon   #4A0E27 → oklch(0.24 0.12 0) */
+
+    --brand-maroon: 0.37 0.155 0;
+    --brand-purple: 0.39 0.175 305;
+    --brand-gold: 0.89 0.185 98;
+    --brand-gold-deep: 0.75 0.165 72;
+    --brand-dark: 0.18 0.09 0;
+    --brand-blush: 0.97 0.018 0;
+
+    /* ── shadcn tokens ───────────────────── */
+    --background: 1 0 0;
+    --foreground: 0.18 0.05 20;
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.05 20;
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.05 20;
+    --primary: 0.37 0.155 0;
+    --primary-foreground: 0.97 0.01 0;
+    --secondary: 0.97 0.018 0;
+    --secondary-foreground: 0.37 0.155 0;
+    --muted: 0.97 0.008 20;
+    --muted-foreground: 0.52 0.04 20;
+    --accent: 0.89 0.185 98;
+    --accent-foreground: 0.18 0.05 20;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.91 0.015 20;
+    --input: 0.91 0.015 20;
+    --ring: 0.37 0.155 0;
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.97 0.018 0;
+    --sidebar-foreground: 0.18 0.05 20;
+    --sidebar-primary: 0.37 0.155 0;
+    --sidebar-primary-foreground: 0.97 0.01 0;
+    --sidebar-accent: 0.94 0.02 20;
+    --sidebar-accent-foreground: 0.37 0.155 0;
+    --sidebar-border: 0.91 0.015 20;
+    --sidebar-ring: 0.37 0.155 0;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Figtree", "Lato", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Playfair Display", Georgia, serif;
+  }
+}
+
+@layer utilities {
+  /* Brand color utilities */
+  .bg-brand-maroon { background-color: oklch(var(--brand-maroon)); }
+  .bg-brand-purple { background-color: oklch(var(--brand-purple)); }
+  .bg-brand-gold   { background-color: oklch(var(--brand-gold)); }
+  .bg-brand-dark   { background-color: oklch(var(--brand-dark)); }
+  .bg-brand-blush  { background-color: oklch(var(--brand-blush)); }
+
+  .text-brand-maroon { color: oklch(var(--brand-maroon)); }
+  .text-brand-purple { color: oklch(var(--brand-purple)); }
+  .text-brand-gold   { color: oklch(var(--brand-gold)); }
+  .text-brand-dark   { color: oklch(var(--brand-dark)); }
+
+  .border-brand-maroon { border-color: oklch(var(--brand-maroon)); }
+  .border-brand-gold   { border-color: oklch(var(--brand-gold)); }
+
+  .font-display {
+    font-family: "Playfair Display", Georgia, serif;
+  }
+  .font-body {
+    font-family: "Figtree", "Lato", ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+/* ── Marquee animation ───────────────────────────────────────── */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ── Product card hover ───────────────────────────────────────── */
+.product-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.product-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 16px 40px oklch(var(--brand-maroon) / 0.18);
+}
+
+/* ── Skeleton shimmer ─────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    oklch(0.93 0 0) 25%,
+    oklch(0.97 0 0) 50%,
+    oklch(0.93 0 0) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 0.375rem;
+}
+
+/* ── Category card hover ─────────────────────────────────────── */
+.category-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+.category-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 20px 50px oklch(var(--brand-maroon) / 0.22);
+}
+
+/* ── WhatsApp button pulse ──────────────────────────────────── */
+@keyframes wa-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); }
+  70%  { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+.wa-button {
+  animation: wa-pulse 2s infinite;
+}
+
+/* ── Star rating ─────────────────────────────────────────────── */
+.star-filled { color: oklch(var(--brand-gold)); }
+.star-empty  { color: oklch(0.78 0 0); }
+
+/* ── Header scroll shadow ───────────────────────────────────── */
+.header-scrolled {
+  box-shadow: 0 4px 20px oklch(var(--brand-maroon) / 0.25);
+}
+
+/* ── Nav link hover underline ───────────────────────────────── */
+.nav-link {
+  position: relative;
+  transition: color 0.2s;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: oklch(var(--brand-gold));
+  transition: width 0.25s ease;
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  width: 100%;
+}
+
+/* ── Floating wishlist heart ────────────────────────────────── */
+.heart-btn {
+  transition: transform 0.2s ease;
+}
+.heart-btn:hover {
+  transform: scale(1.2);
+}
+.heart-btn.active {
+  color: oklch(0.6 0.22 12);
+}
